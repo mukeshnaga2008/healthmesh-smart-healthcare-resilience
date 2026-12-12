@@ -22,7 +22,7 @@
 | :--- | :--- | :--- | :--- |
 | **Platform:** `HEALTHMESH` | **Team:** `VITALSYNC` (6 Members) | **Stage:** `HARDWARE-INTEGRATED SYSTEM DESIGN — ROUND 2` | **Domain:** Smart Healthcare Infrastructure & Resilience |
 | **Track:** `HACKSPRINT Phase 2` | **Institution:** Bannari Amman Institute of Technology | **Hardware BoM:** `FINALIZED FOR ROUND 2` | **Environment:** Academic Miniature Demonstrator |
-| **Repository:** [HEALTHMESH_HEALTHCARE_RESILIENCE](https://github.com/mukeshnaga2008/HEALTHMESH_HEALTHCARE_RESILIENCE) | **Mentor:** `Syed Althaf (EC11071)` | **Build & Code:** `IN DEVELOPMENT` / `PLANNED FOR PHASE 3` | **Electrical Boundary:** Protected Low-Voltage DC Only |
+| **Repository:** [healthmesh-smart-healthcare-resilience](https://github.com/mukeshnaga2008/healthmesh-smart-healthcare-resilience) | **Mentor:** `Syed Althaf (EC11071)` | **Build & Code:** `IN DEVELOPMENT` / `PLANNED FOR PHASE 3` | **Electrical Boundary:** Protected Low-Voltage DC Only |
 
 ### Integrated Three-Submodule Overview
 
@@ -93,7 +93,7 @@ SENSE  →  CONNECT  →  MONITOR  →  VISUALIZE  →  ANALYSE  →  RESPOND
 | **Active Engineering Work** | Detailed circuit/subsystem schematics, firmware & software implementation, hardware procurement, physical fabrication, integration & testing preparation | `IN DEVELOPMENT` |
 | **Physical Prototype Evidence** | Completed physical prototype, integrated hardware testing, measured performance results, validated sensor accuracy, real-world hospital deployment | `PLANNED FOR PHASE 3` *(Pending evidence)* |
 
-> **Repository:** [https://github.com/mukeshnaga2008/HEALTHMESH_HEALTHCARE_RESILIENCE](https://github.com/mukeshnaga2008/HEALTHMESH_HEALTHCARE_RESILIENCE)  
+> **Repository:** [https://github.com/mukeshnaga2008/healthmesh-smart-healthcare-resilience](https://github.com/mukeshnaga2008/healthmesh-smart-healthcare-resilience)  
 > **Categories:** Smart Healthcare Infrastructure &bull; Internet of Things &bull; Embedded Systems &bull; Digital Twin &bull; Infrastructure Monitoring &bull; Resilience Management &bull; Emergency Response &bull; AI/ML-Assisted Analytics
 
 ![HEALTHMESH Architectural Smart Hospital Facility Concept](media/healthmesh-campus-glass.png)
