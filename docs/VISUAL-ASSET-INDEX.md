@@ -17,7 +17,7 @@ All visual assets reside in [`media/`](../media/) and are **conceptual design il
 
 | # | Asset File | Dimensions | Size (Bytes / MB) | Category | Primary Documentation Placement | Status |
 | :---: | :--- | :---: | :---: | :--- | :--- | :--- |
-| 00 | [`media/healthmesh-trailer.gif`](../media/healthmesh-trailer.gif) | `720×405` | `4,551,375` (`4.34 MB`) | Animated VFX Trailer GIF | `README.md` Opening Trailer, Pages Home | Conceptual |
+| 00 | [`media/healthmesh-trailer.gif`](../media/healthmesh-trailer.gif) | `720×360` | `4,474,860` (`4.27 MB`) | Anamorphic CGI VFX Trailer GIF | `README.md` Opening Trailer, Pages Home | Conceptual |
 | 01 | [`media/healthmesh-hero.png`](../media/healthmesh-hero.png) | `2816×1584` | `4,438,135` (`4.23 MB`) | 3D Architectural Render | `README.md` Executive Summary, Pages Hero | Conceptual |
 | 02 | [`media/healthmesh-campus-glass.png`](../media/healthmesh-campus-glass.png) | `1376×768` | `2,068,150` (`1.97 MB`) | 3D Architectural Render | `README.md` Overview, Pages Scene 02 | Conceptual |
 | 03 | [`media/healthmesh-ecosystem.png`](../media/healthmesh-ecosystem.png) | `2816×1584` | `6,192,029` (`5.91 MB`) | 3D Isometric Ecosystem | `README.md` Ecosystem, Pages Overview | Conceptual |
