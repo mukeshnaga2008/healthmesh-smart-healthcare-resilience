@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "Team VITALSYNC - HEALTHMESH",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled1", "top": -140, "left": 180, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-slide-switch", "id": "swFault", "top": -60, "left": -180, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btnHb", "top": 60, "left": -180, "attrs": { "color": "cyan", "label": "Node HB" } },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 40, "left": 210, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 180, "left": 210, "attrs": {} },
+    { "type": "wokwi-led", "id": "ledBackup", "top": 180, "left": -160, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 230, "left": -160, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:3V3", "oled1:VCC", "red", [] ],
+    [ "esp:GND.1", "oled1:GND", "black", [] ],
+    [ "esp:21", "oled1:SDA", "cyan", [] ],
+    [ "esp:22", "oled1:SCL", "yellow", [] ],
+    [ "esp:25", "swFault:2", "orange", [] ],
+    [ "esp:3V3", "swFault:1", "red", [] ],
+    [ "esp:GND.1", "swFault:3", "black", [] ],
+    [ "esp:14", "btnHb:1.l", "cyan", [] ],
+    [ "esp:GND.1", "btnHb:2.l", "black", [] ],
+    [ "esp:3V3", "relay1:VCC", "red", [] ],
+    [ "esp:GND.2", "relay1:GND", "black", [] ],
+    [ "esp:26", "relay1:IN", "green", [] ],
+    [ "esp:18", "bz1:1", "yellow", [] ],
+    [ "esp:GND.2", "bz1:2", "black", [] ],
+    [ "esp:27", "r1:1", "red", [] ],
+    [ "r1:2", "ledBackup:A", "red", [] ],
+    [ "ledBackup:C", "esp:GND.1", "black", [] ]
+  ]
+}
