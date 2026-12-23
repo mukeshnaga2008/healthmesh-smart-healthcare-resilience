@@ -1,0 +1,14 @@
+# Planned Phase 3 Backend & Analytics Dependencies (Versions to be pinned during Phase 3 build)
+fastapi
+uvicorn[standard]
+paho-mqtt
+pydantic
+pydantic-settings
+sqlalchemy
+psycopg[binary]
+pandas
+numpy
+networkx
+python-dotenv
+pytest
+httpx

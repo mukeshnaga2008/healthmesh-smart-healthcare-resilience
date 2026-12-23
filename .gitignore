@@ -11,6 +11,8 @@
 *secrets*.json
 *credentials*.json
 service-account*.json
+secrets.h
+**/include/secrets.h
 
 # Python / FastAPI / Analytics
 __pycache__/

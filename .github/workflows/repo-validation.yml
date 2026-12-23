@@ -1,0 +1,96 @@
+name: Repository Validation
+
+on:
+  push:
+    branches: [ main, "feature/**" ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-structure-and-assets:
+    name: Validate Docs, Media Links & JSON
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate JSON files & README image paths
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, sys
+
+          root = pathlib.Path(".")
+          errors = []
+
+          # 1. Validate all JSON files (e.g. Wokwi diagram.json)
+          for jp in root.rglob("*.json"):
+              if ".git" in jp.parts or "node_modules" in jp.parts:
+                  continue
+              try:
+                  json.loads(jp.read_text(encoding="utf-8"))
+                  print(f"JSON OK: {jp}")
+              except Exception as exc:
+                  errors.append(f"Invalid JSON in {jp}: {exc}")
+
+          # 2. Validate relative image references in Markdown files
+          img_pat = re.compile(r'!\[[^\]]*\]\(([^)]+)\)')
+          for md in root.rglob("*.md"):
+              if ".git" in md.parts:
+                  continue
+              text = md.read_text(encoding="utf-8")
+              for m in img_pat.finditer(text):
+                  target = m.group(1).strip()
+                  if target.startswith("http"):
+                      continue
+                  resolved = (md.parent / target).resolve()
+                  if not resolved.exists():
+                      errors.append(f"Missing image target '{target}' in {md}")
+
+          # 3. Ensure required repository docs exist
+          required = [
+              "README.md",
+              "CONTRIBUTING.md",
+              "CHANGELOG.md",
+              "docs/REPOSITORY-AUDIT.md",
+              "docs/PROJECT-STATUS.md",
+              "docs/VISUAL-ASSET-INDEX.md",
+              "docs/index.html",
+          ]
+          for req in required:
+              if not (root / req).exists():
+                  errors.append(f"Missing required file: {req}")
+
+          if errors:
+              for e in errors:
+                  print("ERROR:", e, file=sys.stderr)
+              sys.exit(1)
+          print("All repository validation checks passed.")
+          PY
+
+  check-firmware-templates:
+    name: Firmware Template Sanity Check
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('firmware/**/platformio.ini') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify PlatformIO configurations & credential hygiene
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          for ini in pathlib.Path("firmware").rglob("platformio.ini"):
+              print("Found PlatformIO config:", ini)
+          for sh in pathlib.Path(".").rglob("secrets.h"):
+              print("ERROR: Real secrets.h must never be committed:", sh, file=sys.stderr)
+              sys.exit(1)
+          PY
+
+  check-frontend-source:
+    name: Frontend Build Check (Conditional)
+    runs-on: ubuntu-latest
+    if: ${{ hashFiles('frontend/package.json') != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: cd frontend && npm ci && npm run build

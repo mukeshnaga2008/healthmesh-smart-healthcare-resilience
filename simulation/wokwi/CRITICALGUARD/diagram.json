@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "Team VITALSYNC - HEALTHMESH",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled1", "top": -140, "left": 180, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -110, "left": -180, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potPower", "top": 40, "left": -200, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "potWater", "top": 150, "left": -200, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 40, "left": 210, "attrs": {} },
+    { "type": "wokwi-led", "id": "ledAlert", "top": 160, "left": 210, "attrs": { "color": "orange" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 210, "left": 210, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:3V3", "oled1:VCC", "red", [] ],
+    [ "esp:GND.1", "oled1:GND", "black", [] ],
+    [ "esp:21", "oled1:SDA", "cyan", [] ],
+    [ "esp:22", "oled1:SCL", "yellow", [] ],
+    [ "esp:3V3", "dht1:VCC", "red", [] ],
+    [ "esp:GND.1", "dht1:GND", "black", [] ],
+    [ "esp:15", "dht1:SDA", "green", [] ],
+    [ "esp:3V3", "potPower:VCC", "red", [] ],
+    [ "esp:GND.1", "potPower:GND", "black", [] ],
+    [ "esp:35", "potPower:SIG", "orange", [] ],
+    [ "esp:3V3", "potWater:VCC", "red", [] ],
+    [ "esp:GND.1", "potWater:GND", "black", [] ],
+    [ "esp:34", "potWater:SIG", "blue", [] ],
+    [ "esp:18", "bz1:1", "yellow", [] ],
+    [ "esp:GND.2", "bz1:2", "black", [] ],
+    [ "esp:19", "r1:1", "orange", [] ],
+    [ "r1:2", "ledAlert:A", "orange", [] ],
+    [ "ledAlert:C", "esp:GND.2", "black", [] ]
+  ]
+}

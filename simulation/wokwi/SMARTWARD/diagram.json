@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "author": "Team VITALSYNC - HEALTHMESH",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled1", "top": -140, "left": 180, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -120, "left": -200, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot2", "top": -20, "left": -200, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot3", "top": 80, "left": -200, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot4", "top": 180, "left": -200, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btnOuter", "top": 60, "left": 220, "attrs": { "color": "cyan", "label": "IR Outer" } },
+    { "type": "wokwi-pushbutton", "id": "btnInner", "top": 140, "left": 220, "attrs": { "color": "green", "label": "IR Inner" } },
+    { "type": "wokwi-led", "id": "led1", "top": 220, "left": 160, "attrs": { "color": "cyan" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 260, "left": 160, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:3V3", "oled1:VCC", "red", [] ],
+    [ "esp:GND.1", "oled1:GND", "black", [] ],
+    [ "esp:21", "oled1:SDA", "cyan", [] ],
+    [ "esp:22", "oled1:SCL", "yellow", [] ],
+    [ "esp:3V3", "pot1:VCC", "red", [] ],
+    [ "esp:GND.1", "pot1:GND", "black", [] ],
+    [ "esp:32", "pot1:SIG", "green", [] ],
+    [ "esp:3V3", "pot2:VCC", "red", [] ],
+    [ "esp:GND.1", "pot2:GND", "black", [] ],
+    [ "esp:33", "pot2:SIG", "green", [] ],
+    [ "esp:3V3", "pot3:VCC", "red", [] ],
+    [ "esp:GND.1", "pot3:GND", "black", [] ],
+    [ "esp:34", "pot3:SIG", "green", [] ],
+    [ "esp:3V3", "pot4:VCC", "red", [] ],
+    [ "esp:GND.1", "pot4:GND", "black", [] ],
+    [ "esp:35", "pot4:SIG", "green", [] ],
+    [ "esp:25", "btnOuter:1.l", "blue", [] ],
+    [ "esp:GND.2", "btnOuter:2.l", "black", [] ],
+    [ "esp:26", "btnInner:1.l", "purple", [] ],
+    [ "esp:GND.2", "btnInner:2.l", "black", [] ],
+    [ "esp:2", "r1:1", "cyan", [] ],
+    [ "r1:2", "led1:A", "cyan", [] ],
+    [ "led1:C", "esp:GND.2", "black", [] ]
+  ]
+}
