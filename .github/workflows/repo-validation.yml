@@ -70,10 +70,10 @@ jobs:
   check-firmware-templates:
     name: Firmware Template Sanity Check
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('firmware/**/platformio.ini') != '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Verify PlatformIO configurations & credential hygiene
+        if: ${{ hashFiles('firmware/**/platformio.ini') != '' }}
         run: |
           python3 - <<'PY'
           import pathlib, sys
@@ -87,10 +87,13 @@ jobs:
   check-frontend-source:
     name: Frontend Build Check (Conditional)
     runs-on: ubuntu-latest
-    if: ${{ hashFiles('frontend/package.json') != '' }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Setup Node (when frontend/package.json exists)
+        if: ${{ hashFiles('frontend/package.json') != '' }}
+        uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - run: cd frontend && npm ci && npm run build
+      - name: Build frontend
+        if: ${{ hashFiles('frontend/package.json') != '' }}
+        run: cd frontend && npm ci && npm run build
