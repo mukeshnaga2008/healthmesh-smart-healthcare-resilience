@@ -1,6 +1,6 @@
 <div align="center">
 
-![HEALTHMESH — Connected Smart Healthcare Infrastructure & Digital Twin Architecture](media/healthmesh-hero.png)
+![HEALTHMESH — Connected Healthcare Infrastructure VFX Opening Trailer](media/healthmesh-trailer.gif)
 
 <h1>HEALTHMESH</h1>
 
@@ -80,6 +80,9 @@ SENSE  →  CONNECT  →  MONITOR  →  VISUALIZE  →  ANALYSE  →  RESPOND
 ```
 
 - **Key Features:** Unified 3-submodule sensing (`FSR`, `IR break-beam`, `BME280`, `INA219`, `water-level`), bidirectional **Eclipse Mosquitto MQTT** messaging across 8 topics, **FastAPI + PostgreSQL** validation with strict `data_source` provenance (`prototype`, `public_dataset`, `simulated_scenario`), a 6-zone **Three.js Digital Twin**, a **React + TypeScript** Command Centre, **Python / NetworkX** scenario modeling, and a protected low-voltage DC backup switching demonstration.
+
+![HEALTHMESH Smart Hospital Infrastructure Flagship Concept](media/healthmesh-hero.png)
+*Conceptual 3D visualization of the HEALTHMESH smart hospital infrastructure and central Digital Twin network. (Conceptual illustration.)*
 
 ![HEALTHMESH Architectural Smart Hospital Facility Concept](media/healthmesh-campus-glass.png)
 *Conceptual architectural visualization of connected healthcare wings linked by optical telemetry conduits to a central Digital Twin core. (Conceptual illustration.)*
@@ -555,7 +558,7 @@ healthmesh-smart-healthcare-resilience/
 ├── .env.example                       # Placeholder environment variables
 ├── .gitignore                         # Excludes .env, secrets.h, build/DB artifacts
 ├── .github/                           # Issue/PR templates & CI/Pages workflows
-├── media/                             # 25 conceptual 3D renders & diagrams (indexed in docs/VISUAL-ASSET-INDEX.md)
+├── media/                             # 25 PNG renders/diagrams + 1 VFX trailer GIF (docs/VISUAL-ASSET-INDEX.md)
 ├── docs/                              # Architecture, module, dev, safety, audit & Pages showcase (docs/index.html)
 ├── engineering/                       # CAD, fabrication & electrical calculation docs (IN DEVELOPMENT / PLANNED)
 ├── firmware/                          # PlatformIO ESP32 templates for SMARTWARD, CRITICALGUARD, RESCUEGRID

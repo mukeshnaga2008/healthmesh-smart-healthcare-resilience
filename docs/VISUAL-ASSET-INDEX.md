@@ -6,8 +6,8 @@ All visual assets reside in [`media/`](../media/) and are **conceptual design il
 
 ## 1. Asset Optimization & Retention Notes
 
-- **Total Assets:** `25` PNG files (`~70.3 MB` total on disk).
-- **Reference Coverage:** `25 / 25` assets are actively referenced in [`README.md`](../README.md) (`0` orphaned/unused images).
+- **Total Assets:** `26` files (`25` PNGs + `1` animated VFX trailer GIF).
+- **Reference Coverage:** `26 / 26` assets are actively referenced in [`README.md`](../README.md) (`0` orphaned/unused images).
 - **Retention Decision:** No existing assets were deleted or re-encoded destructively so that all existing Git references and high-resolution visuals remain intact without duplicating binary blobs.
 - **Optimization Guidance for Future Assets:** New static diagrams or screenshots added in Phase 3 should target `1920x1080` or `1280x720` compressed PNG/WebP (`< 1 MB` where practical) to keep repository clone sizes lean.
 
@@ -17,7 +17,8 @@ All visual assets reside in [`media/`](../media/) and are **conceptual design il
 
 | # | Asset File | Dimensions | Size (Bytes / MB) | Category | Primary Documentation Placement | Status |
 | :---: | :--- | :---: | :---: | :--- | :--- | :--- |
-| 01 | [`media/healthmesh-hero.png`](../media/healthmesh-hero.png) | `2816×1584` | `4,438,135` (`4.23 MB`) | 3D Architectural Render | `README.md` Opening Banner, Pages Hero | Conceptual |
+| 00 | [`media/healthmesh-trailer.gif`](../media/healthmesh-trailer.gif) | `720×405` | `4,551,375` (`4.34 MB`) | Animated VFX Trailer GIF | `README.md` Opening Trailer, Pages Home | Conceptual |
+| 01 | [`media/healthmesh-hero.png`](../media/healthmesh-hero.png) | `2816×1584` | `4,438,135` (`4.23 MB`) | 3D Architectural Render | `README.md` Executive Summary, Pages Hero | Conceptual |
 | 02 | [`media/healthmesh-campus-glass.png`](../media/healthmesh-campus-glass.png) | `1376×768` | `2,068,150` (`1.97 MB`) | 3D Architectural Render | `README.md` Overview, Pages Scene 02 | Conceptual |
 | 03 | [`media/healthmesh-ecosystem.png`](../media/healthmesh-ecosystem.png) | `2816×1584` | `6,192,029` (`5.91 MB`) | 3D Isometric Ecosystem | `README.md` Ecosystem, Pages Overview | Conceptual |
 | 04 | [`media/healthmesh-ecosystem-campus.png`](../media/healthmesh-ecosystem-campus.png) | `2816×1584` | `5,458,207` (`5.21 MB`) | 3D Campus Integration | `README.md` Ecosystem | Conceptual |
