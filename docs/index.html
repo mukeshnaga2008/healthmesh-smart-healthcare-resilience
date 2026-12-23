@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HEALTHMESH — Connected Healthcare Infrastructure</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- 8-SCENE SKIPPABLE CINEMATIC OPENING -->
+  <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="HEALTHMESH Cinematic Opening Sequence">
+    <div class="intro-top">
+      <div class="intro-tag">HEALTHMESH &bull; TEAM VITALSYNC &bull; BANNARI AMMAN INSTITUTE OF TECHNOLOGY</div>
+      <div class="intro-controls">
+        <button id="btnToggleMotion" class="btn" type="button">Motion: Full</button>
+        <button id="btnSkipIntro" class="btn" type="button">Skip Intro &rarr;</button>
+      </div>
+    </div>
+
+    <div class="intro-stage">
+      <!-- SCENE 01 -->
+      <div class="scene active" data-scene="0">
+        <div class="scene-label">SCENE 01 &bull; THE SILENCE</div>
+        <svg class="hb-svg" viewBox="0 0 560 110" aria-hidden="true">
+          <path class="hb-path" d="M 10,55 H 150 L 185,20 L 215,92 L 245,35 L 270,55 H 360 L 385,28 L 410,82 L 435,44 L 455,55 H 550"/>
+        </svg>
+        <h2>HEALTHCARE INFRASTRUCTURE IS CONNECTED.<br>BUT IS ITS VISIBILITY?</h2>
+        <p class="lead">An academic smart healthcare infrastructure demonstrator unifying edge sensing, resilient communication, and Digital Twin visibility.</p>
+      </div>
+
+      <!-- SCENE 02 -->
+      <div class="scene" data-scene="1">
+        <div class="scene-label">SCENE 02 &bull; THE HOSPITAL</div>
+        <img class="scene-visual parallax-img" src="media/healthmesh-campus-glass.png" data-media="healthmesh-campus-glass.png" alt="Conceptual smart hospital campus with connected wings">
+        <h2>EVERY WARD. EVERY UTILITY. EVERY CONNECTION.</h2>
+      </div>
+
+      <!-- SCENE 03 -->
+      <div class="scene" data-scene="2">
+        <div class="scene-label">SCENE 03 &bull; THE PROBLEM</div>
+        <h2>FRAGMENTED MONITORING.<br>DELAYED AWARENESS.<br>DISCONNECTED RESPONSE.</h2>
+        <div class="scene-trio">
+          <div class="trio-card"><h3>Isolated Subsystems</h3><p>Occupancy, climate, DC power, and node connectivity tracked in separate silos.</p></div>
+          <div class="trio-card"><h3>Blind-Spot Failures</h3><p>Missing IoT nodes and utility drops go unnoticed without unified heartbeat supervision.</p></div>
+          <div class="trio-card"><h3>No Scenario View</h3><p>Hard to study cascading infrastructure effects without a spatial Digital Twin.</p></div>
+        </div>
+      </div>
+
+      <!-- SCENE 04 -->
+      <div class="scene" data-scene="3">
+        <div class="scene-label">SCENE 04 &bull; THE THREE MODULES</div>
+        <h2>THREE COORDINATED HARDWARE SUBMODULES</h2>
+        <div class="scene-trio">
+          <div class="trio-card teal">
+            <span class="pill teal">MODULE 01</span>
+            <h3 style="margin-top:10px;color:#00bfa5">SMARTWARD</h3>
+            <p>Ward occupancy (4&times; FSR) and directional doorway patient-flow sensing (2&times; IR pairs).</p>
+          </div>
+          <div class="trio-card amber">
+            <span class="pill amber">MODULE 02</span>
+            <h3 style="margin-top:10px;color:#ffb300">CRITICALGUARD</h3>
+            <p>Environmental (BME280), low-voltage DC power (INA219), and water-level monitoring.</p>
+          </div>
+          <div class="trio-card red">
+            <span class="pill red">MODULE 03</span>
+            <h3 style="margin-top:10px;color:#ff8a80">RESCUEGRID</h3>
+            <p>Node heartbeat supervision, emergency alerts, and protected low-voltage DC backup switching.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCENE 05 -->
+      <div class="scene" data-scene="4">
+        <div class="scene-label">SCENE 05 &bull; THE CONNECTION</div>
+        <h2>ESP32 NODES UNITED OVER WI-FI / MQTT</h2>
+        <svg class="arch-svg" viewBox="0 0 900 220" aria-hidden="true">
+          <rect x="30" y="25" width="210" height="48" rx="10" fill="#0b182e" stroke="#00bfa5" stroke-width="2"/>
+          <text x="135" y="54" text-anchor="middle" fill="#f0f6fc" font-size="14" font-weight="700">SMARTWARD (ESP32)</text>
+          <rect x="30" y="88" width="210" height="48" rx="10" fill="#0b182e" stroke="#ffb300" stroke-width="2"/>
+          <text x="135" y="117" text-anchor="middle" fill="#f0f6fc" font-size="14" font-weight="700">CRITICALGUARD (ESP32)</text>
+          <rect x="30" y="151" width="210" height="48" rx="10" fill="#0b182e" stroke="#ff5252" stroke-width="2"/>
+          <text x="135" y="180" text-anchor="middle" fill="#f0f6fc" font-size="14" font-weight="700">RESCUEGRID (ESP32)</text>
+          <rect x="345" y="72" width="220" height="80" rx="12" fill="#0f2344" stroke="#00e5ff" stroke-width="2.5"/>
+          <text x="455" y="106" text-anchor="middle" fill="#00e5ff" font-size="15" font-weight="700">ECLIPSE MOSQUITTO</text>
+          <text x="455" y="128" text-anchor="middle" fill="#94a3b8" font-size="12">healthmesh/# MQTT Bus</text>
+          <rect x="665" y="72" width="205" height="80" rx="12" fill="#0b182e" stroke="#00bfa5" stroke-width="2"/>
+          <text x="767" y="106" text-anchor="middle" fill="#f0f6fc" font-size="14" font-weight="700">FASTAPI + TWIN</text>
+          <text x="767" y="128" text-anchor="middle" fill="#94a3b8" font-size="12">PostgreSQL + React UI</text>
+          <path class="flow-line" d="M240,49 L345,100" stroke="#00bfa5" stroke-width="2.5" fill="none"/>
+          <path class="flow-line" d="M240,112 L345,112" stroke="#ffb300" stroke-width="2.5" fill="none"/>
+          <path class="flow-line" d="M240,175 L345,124" stroke="#ff5252" stroke-width="2.5" fill="none"/>
+          <path class="flow-line" d="M565,112 L665,112" stroke="#00e5ff" stroke-width="3" fill="none"/>
+        </svg>
+        <p class="lead">Eight topic streams synchronize edge telemetry with backend validation and emergency backup triggers.</p>
+      </div>
+
+      <!-- SCENE 06 -->
+      <div class="scene" data-scene="5">
+        <div class="scene-label">SCENE 06 &bull; THE DIGITAL TWIN</div>
+        <img class="scene-visual" src="media/healthmesh-digital-twin.png" data-media="healthmesh-digital-twin.png" alt="Conceptual 3D Digital Twin with six hospital zones">
+        <h2>SIX MONITORED ZONES IN ONE VIRTUAL FACILITY</h2>
+        <div class="zone-pills">
+          <span class="pill teal">General Ward</span>
+          <span class="pill">ICU</span>
+          <span class="pill red">Emergency Department</span>
+          <span class="pill amber">Utility Room</span>
+          <span class="pill amber">Power &amp; Backup Zone</span>
+          <span class="pill">Central Control Station</span>
+        </div>
+      </div>
+
+      <!-- SCENE 07 -->
+      <div class="scene" data-scene="6">
+        <div class="scene-label">SCENE 07 &bull; THE BRAND REVEAL</div>
+        <h2 style="font-size:clamp(2.4rem,6vw,4.5rem);letter-spacing:4px;">HEALTHMESH</h2>
+        <p class="lead" style="color:#00e5ff;font-weight:600;letter-spacing:1.2px;">THREE INTELLIGENCE MODULES. ONE CONNECTED HEALTHCARE INFRASTRUCTURE.</p>
+        <p class="lead">TEAM VITALSYNC &bull; BANNARI AMMAN INSTITUTE OF TECHNOLOGY &bull; MENTOR: SYED ALTHAF (EC11071)</p>
+      </div>
+
+      <!-- SCENE 08 -->
+      <div class="scene" data-scene="7">
+        <div class="scene-label">SCENE 08 &bull; ENTER THE PROJECT</div>
+        <h2>HARDWARE-INTEGRATED SYSTEM DESIGN &mdash; ROUND 2</h2>
+        <p class="lead">"We are not just monitoring hospital equipment. We are connecting the infrastructure that keeps healthcare running."</p>
+        <button class="btn btn-primary" type="button" data-enter-project>Enter HEALTHMESH Showcase &rarr;</button>
+      </div>
+    </div>
+
+    <div class="intro-footer">
+      <button id="btnPrevScene" class="btn" type="button">&larr; Previous</button>
+      <div class="scene-dots" role="tablist" aria-label="Intro scenes">
+        <button class="dot active" type="button" aria-label="Scene 1"></button>
+        <button class="dot" type="button" aria-label="Scene 2"></button>
+        <button class="dot" type="button" aria-label="Scene 3"></button>
+        <button class="dot" type="button" aria-label="Scene 4"></button>
+        <button class="dot" type="button" aria-label="Scene 5"></button>
+        <button class="dot" type="button" aria-label="Scene 6"></button>
+        <button class="dot" type="button" aria-label="Scene 7"></button>
+        <button class="dot" type="button" aria-label="Scene 8"></button>
+      </div>
+      <button id="btnNextScene" class="btn btn-primary" type="button">Next Scene &rarr;</button>
+    </div>
+  </div>
+
+  <!-- STICKY NAVIGATION -->
+  <header class="site-nav">
+    <div class="brand-mark"><span class="brand-dot"></span>HEALTHMESH</div>
+    <nav class="nav-links" aria-label="Primary sections">
+      <a href="#overview">Overview</a>
+      <a href="#problem">Problem</a>
+      <a href="#modules">Modules</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#hardware">Hardware</a>
+      <a href="#simulations">Wokwi</a>
+      <a href="#digital-twin">Digital Twin</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#team">Team</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <button id="btnReplayIntro" class="btn" type="button">Replay Intro</button>
+  </header>
+
+  <main>
+    <!-- 1. CINEMATIC HOME -->
+    <section id="home">
+      <div class="section-kicker">ROUND 2 HARDWARE-INTEGRATED SYSTEM DESIGN &bull; HACKSPRINT PHASE 2</div>
+      <h1 class="hero-title">HEALTHMESH</h1>
+      <p class="sec-desc"><strong>IoT-Enabled Smart Healthcare Infrastructure Monitoring and Resilience Management System with Digital Twin and Integrated Emergency Response.</strong></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;">
+        <span class="pill teal">COMPLETED DESIGN (Round 2)</span>
+        <span class="pill">FINALIZED BoM</span>
+        <span class="pill amber">IN DEVELOPMENT (Firmware &amp; CAD)</span>
+        <span class="pill red">PLANNED FOR PHASE 3 (Fabrication)</span>
+      </div>
+      <img src="media/healthmesh-hero.png" data-media="healthmesh-hero.png" alt="HEALTHMESH Smart Hospital Infrastructure Conceptual Render">
+      <p class="caption">Conceptual 3D visualization. Not a photograph of a fabricated physical prototype.</p>
+    </section>
+
+    <!-- 2. PROJECT OVERVIEW -->
+    <section id="overview">
+      <div class="section-kicker">01 &bull; PROJECT OVERVIEW</div>
+      <h2 class="sec-title">One Integrated Healthcare Infrastructure Platform</h2>
+      <p class="sec-desc">HEALTHMESH unites three physical ESP32 hardware submodules&mdash;SMARTWARD, CRITICALGUARD, and RESCUEGRID&mdash;with Wi-Fi/MQTT messaging, FastAPI + PostgreSQL persistence, a Three.js Digital Twin, a React Command Centre, and NetworkX resilience analytics.</p>
+      <img src="media/healthmesh-ecosystem.png" data-media="healthmesh-ecosystem.png" loading="lazy" alt="HEALTHMESH Three-Module Ecosystem">
+      <p class="caption">Conceptual three-module ecosystem converging on the central MQTT &amp; Digital Twin core.</p>
+    </section>
+
+    <!-- 3. PROBLEM STATEMENT -->
+    <section id="problem">
+      <div class="section-kicker">02 &bull; PROBLEM STATEMENT</div>
+      <h2 class="sec-title">Closing Facility Visibility &amp; Resilience Gaps</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Fragmented Monitoring</h3><p>Ward occupancy, climate, DC power, and water reserves often run on disconnected local indicators.</p></div>
+        <div class="card"><h3>Silent Node Failures</h3><p>Without active MQTT heartbeats, edge sensor dropouts create unnoticed monitoring blind spots.</p></div>
+        <div class="card"><h3>Disruption Analysis</h3><p>Stakeholders need an integrated way to model utility interruptions without risking live clinical systems.</p></div>
+      </div>
+    </section>
+
+    <!-- 4. THREE MODULES -->
+    <section id="modules">
+      <div class="section-kicker">03 &bull; THE THREE HARDWARE SUBMODULES</div>
+      <h2 class="sec-title">SMARTWARD &bull; CRITICALGUARD &bull; RESCUEGRID</h2>
+      <div class="grid-3">
+        <div class="card" style="border-color:rgba(0,191,165,0.45)">
+          <span class="pill teal">COMPLETED DESIGN</span>
+          <h3>SMARTWARD</h3>
+          <img src="media/smartward-3d.png" data-media="smartward-3d.png" loading="lazy" alt="SMARTWARD 3D concept">
+          <p>4&times; FSR pressure beds + 2&times; IR break-beam doorway pairs + OLED + ESP32 DevKit.</p>
+        </div>
+        <div class="card" style="border-color:rgba(255,179,0,0.45)">
+          <span class="pill amber">COMPLETED DESIGN</span>
+          <h3>CRITICALGUARD</h3>
+          <img src="media/criticalguard-3d.png" data-media="criticalguard-3d.png" loading="lazy" alt="CRITICALGUARD 3D concept">
+          <p>BME280 temp/humidity + INA219 low-voltage DC monitor + water-level probe + buzzer + ESP32.</p>
+        </div>
+        <div class="card" style="border-color:rgba(255,82,82,0.45)">
+          <span class="pill red">COMPLETED DESIGN</span>
+          <h3>RESCUEGRID</h3>
+          <img src="media/rescuegrid-3d.png" data-media="rescuegrid-3d.png" loading="lazy" alt="RESCUEGRID 3D concept">
+          <p>Heartbeat watchdog + emergency alerts + fused low-voltage DC switching onto protected backup supply.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SYSTEM ARCHITECTURE -->
+    <section id="architecture">
+      <div class="section-kicker">04 &bull; SYSTEM ARCHITECTURE</div>
+      <h2 class="sec-title">Bidirectional IoT, Backend &amp; Analytics Pipeline</h2>
+      <img src="media/healthmesh-architecture-diagram.png" data-media="healthmesh-architecture-diagram.png" loading="lazy" alt="HEALTHMESH System Architecture Diagram">
+      <p class="caption">Four-tier Round 2 architecture: Edge Submodules &rarr; Mosquitto MQTT &rarr; FastAPI + PostgreSQL &rarr; Three.js Twin, React UI &amp; NetworkX.</p>
+    </section>
+
+    <!-- 6. HARDWARE ENGINEERING -->
+    <section id="hardware">
+      <div class="section-kicker">05 &bull; HARDWARE ENGINEERING &amp; BoM</div>
+      <h2 class="sec-title">Finalized Round 2 Component Architecture</h2>
+      <div class="grid-2">
+        <div class="card">
+          <img src="media/healthmesh-hardware-blueprint.png" data-media="healthmesh-hardware-blueprint.png" loading="lazy" alt="Hardware Blueprint">
+          <p>Exact battery chemistry, capacity, fuse, and DC-DC converter ratings will be verified after formal load calculations prior to Phase 3 procurement.</p>
+        </div>
+        <div class="card">
+          <img src="media/healthmesh-bom.png" data-media="healthmesh-bom.png" loading="lazy" alt="Finalized Round 2 BoM Summary">
+          <p>Six-category BoM finalized for Round 2 across SMARTWARD, CRITICALGUARD, RESCUEGRID, Shared System, Bench Tools, and separated Optional Extensions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7, 8, 9. CAD, EMBEDDED & WOKWI -->
+    <section id="simulations">
+      <div class="section-kicker">06 &bull; CAD, EMBEDDED &amp; WOKWI SIMULATION</div>
+      <h2 class="sec-title">Engineering Development Scaffolds</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="pill amber">IN DEVELOPMENT</span>
+          <h3>CAD &amp; Fabrication</h3>
+          <p>Six-zone acrylic/MDF baseplate layout, lipped reservoir isolation, and 3D-printed sensor brackets planned under <code>engineering/</code>.</p>
+        </div>
+        <div class="card">
+          <span class="pill amber">IN DEVELOPMENT</span>
+          <h3>ESP32 Firmware</h3>
+          <p>PlatformIO Arduino C/C++ project templates for all three modules under <code>firmware/</code> using gitignored local <code>secrets.h</code>.</p>
+        </div>
+        <div class="card">
+          <span class="pill">SIMULATION ONLY</span>
+          <h3>Wokwi Virtual Bench</h3>
+          <p>Valid <code>diagram.json</code> + <code>main.cpp</code> projects under <code>simulation/wokwi/</code> using documented potentiometer, DHT22, pushbutton, and relay substitutes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. DIGITAL TWIN -->
+    <section id="digital-twin">
+      <div class="section-kicker">07 &bull; DIGITAL TWIN</div>
+      <h2 class="sec-title">Six-Zone Interactive Facility Explorer</h2>
+      <div class="tab-bar" role="tablist" aria-label="Hospital zones">
+        <button class="tab-btn active" type="button" data-zone="ward">General Ward</button>
+        <button class="tab-btn" type="button" data-zone="icu">ICU</button>
+        <button class="tab-btn" type="button" data-zone="ed">Emergency Dept</button>
+        <button class="tab-btn" type="button" data-zone="utility">Utility Room</button>
+        <button class="tab-btn" type="button" data-zone="power">Power &amp; Backup</button>
+        <button class="tab-btn" type="button" data-zone="control">Control Station</button>
+      </div>
+      <div class="grid-2">
+        <img src="media/healthmesh-digital-twin.png" data-media="healthmesh-digital-twin.png" loading="lazy" alt="HEALTHMESH Digital Twin Six Zones">
+        <div class="card" style="justify-content:center;">
+          <span id="twinZoneBadge" class="pill teal" style="width:fit-content;">COMPLETED DESIGN &bull; ESP32 #1</span>
+          <h3 id="twinZoneTitle">Z1 &bull; General Ward (SMARTWARD)</h3>
+          <p id="twinZoneDesc">Four miniature demonstration beds equipped with FSR pressure pads and two paired IR break-beam doorway sensors.</p>
+          <p class="caption">Planned Three.js implementation separates live prototype streams from simulated scenarios.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. DASHBOARD -->
+    <section id="dashboard">
+      <div class="section-kicker">08 &bull; COMMAND-CENTRE DASHBOARD</div>
+      <h2 class="sec-title">Operator Observability &amp; Interactive Scenario Preview</h2>
+      <div class="sim-banner">
+        <span>SIMULATED SAMPLE STATE &mdash; Interactive placeholder only (Not live hardware telemetry; physical prototype planned for Phase 3)</span>
+        <button id="btnSimFault" class="btn" type="button">Simulate Low-Voltage DC Interruption</button>
+      </div>
+      <div class="grid-3" style="margin-bottom:20px;">
+        <div class="card"><span class="pill">SIMULATED</span><div>Primary DC Rail</div><div id="simRailStatus" class="kpi-val">Nominal DC (SIMULATED)</div></div>
+        <div class="card"><span class="pill amber">SIMULATED</span><div>RESCUEGRID Backup</div><div id="simBackupStatus" class="kpi-val">Standby (SIMULATED)</div></div>
+        <div class="card"><span class="pill teal">SIMULATED</span><div>Alert Feed</div><div id="simAlertStatus" class="kpi-val">0 Active Alerts</div></div>
+      </div>
+      <img src="media/healthmesh-dashboard.png" data-media="healthmesh-dashboard.png" loading="lazy" alt="Proposed Command-Centre Dashboard Concept">
+      <p class="caption">Conceptual React + TypeScript + Recharts layout for the four-bed, low-voltage DC miniature demonstrator.</p>
+    </section>
+
+    <!-- 12. TESTING -->
+    <section id="testing">
+      <div class="section-kicker">09 &bull; TESTING &amp; VALIDATION</div>
+      <h2 class="sec-title">Benchtop Verification Framework (Pending Validation)</h2>
+      <div class="grid-2">
+        <img src="media/healthmesh-testing.png" data-media="healthmesh-testing.png" loading="lazy" alt="Conceptual Validation Laboratory">
+        <div class="card" style="justify-content:center;">
+          <span class="pill amber" style="width:fit-content;">PENDING VALIDATION</span>
+          <h3>Zero Fabricated Test Metrics</h3>
+          <ul>
+            <li><strong>SMARTWARD:</strong> FSR repeatability &amp; IR directional sequence checks</li>
+            <li><strong>CRITICALGUARD:</strong> BME280 &amp; INA219 vs. reference multimeter</li>
+            <li><strong>RESCUEGRID:</strong> Heartbeat timeout &amp; low-voltage DC backup switching</li>
+            <li><strong>Integrated:</strong> MQTT &rarr; FastAPI &rarr; PostgreSQL &rarr; Twin latency</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. TEAM -->
+    <section id="team">
+      <div class="section-kicker">10 &bull; TEAM VITALSYNC</div>
+      <h2 class="sec-title">Six Interdisciplinary Engineers &bull; Bannari Amman Institute of Technology</h2>
+      <p class="sec-desc">Faculty Mentor: <strong>Syed Althaf (EC11071)</strong></p>
+      <img src="media/vitalsync-team.png" data-media="vitalsync-team.png" loading="lazy" alt="Team VITALSYNC Showcase">
+    </section>
+
+    <!-- 14. ROADMAP -->
+    <section id="roadmap">
+      <div class="section-kicker">11 &bull; ROADMAP</div>
+      <h2 class="sec-title">Round 2 Design &rarr; Phase 3 Realization &rarr; Future Scale</h2>
+      <img src="media/healthmesh-roadmap.png" data-media="healthmesh-roadmap.png" loading="lazy" alt="HEALTHMESH Development Roadmap">
+    </section>
+  </main>
+
+  <footer>
+    <img src="media/healthmesh-footer.png" data-media="healthmesh-footer.png" loading="lazy" alt="HEALTHMESH Closing Visual" style="max-width:760px;margin:0 auto 24px;">
+    <h2 style="font-family:var(--font-display);letter-spacing:2px;color:var(--text-ice);margin-bottom:8px;">HEALTHMESH</h2>
+    <p style="color:var(--cyan);font-weight:600;margin-bottom:8px;">WE ARE NOT JUST MONITORING HOSPITAL EQUIPMENT. WE ARE CONNECTING THE INFRASTRUCTURE THAT KEEPS HEALTHCARE RUNNING.</p>
+    <p>Team VITALSYNC &bull; Bannari Amman Institute of Technology &bull; <a href="https://github.com/mukeshnaga2008/healthmesh-smart-healthcare-resilience">GitHub Repository</a></p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
